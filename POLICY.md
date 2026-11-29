@@ -1,6 +1,6 @@
 # Lean の規約
 
-版 0.4.4（2026-11-28）。
+版 0.5.0（2026-11-29）。
 
 組織 analysis-lean（https://github.com/analysis-lean）の公開ライブラリと、それを使うメンバーの研究のレポに共通の規約である。各レポは、どの版の規約に従うかをファイル `.lean-policy` に書く（第 9 節）。
 規約は `scripts/check_lean_policy.py` で機械的に確かめられる形で書く。確かめられない規則は、その旨を書く。
@@ -57,7 +57,10 @@ Mathlib のスタイルガイドに従う。
 
 - 説明文（docstring）・注釈・README は英語で書く。
 - lakefile の `[leanOptions]` に `autoImplicit = false`, `relaxedAutoImplicit = false`, `weak.linter.mathlibStandardSet = true` を置く。
-- リンタの警告は 0 にする。ただし著作権の表記（`linter.style.header`）は、ライセンスと表記が決まるまで除く（第 10 節）。
+- ライセンスは Apache-2.0（Mathlib と同じ）。各ファイルの import の前に、Mathlib と同じ書式の著作権の表記を置く:
+  `Copyright (c) <年> The analysis-lean authors. All rights reserved.` / `Released under Apache 2.0 license as described in the file LICENSE.` /
+  `Authors: The analysis-lean authors`（個人名は README の貢献者の一覧に書く）。
+- リンタの警告は 0 にする（著作権の表記の `linter.style.header` を含む）。
 - 公開する定理と定義のすべてに説明文を付ける。
 
 ### 4.2 研究の Lean
@@ -151,6 +154,5 @@ lean_root = "lean"        # lakefile のあるディレクトリ（レポの根�
 2. **論文の Lean の版の固定。** 論文ごとのディレクトリは作らない（第 1 節、ユーザの判断）。掲載時の状態をタグで固定するかは未決。
 3. **取り込めない外部ライブラリにあるもの**（版が合わないものなど）の扱い。案: 論文の Lean に要るときだけ自前で持ち、相手の名前を説明文に書き、取り込めるようになったら差し替える。
 4. **最初に Lean にする論文。**
-5. **公開レポのライセンスと著作権の表記**（Mathlib のリンタ `linter.style.header` が求める冒頭の表記）。
-6. **Mathlib などへの寄稿。** 先方の審査を経るので急がない。
-7. **この規約の英語版。** 日本語を読まない共同研究者のエージェントが従う必要が出たときに作る。
+5. **Mathlib などへの寄稿。** 先方の審査を経るので急がない。
+6. **この規約の英語版。** 日本語を読まない共同研究者のエージェントが従う必要が出たときに作る。

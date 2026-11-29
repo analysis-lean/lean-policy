@@ -16,7 +16,7 @@ import tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-POLICY_VERSIONS = {"0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
+POLICY_VERSIONS = {"0.5.0", "0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
 MATHLIB_REV = "v4.35.0-rc3"
 KINDS = {"public", "paper", "research"}
 MAX_LINE = 100
@@ -207,6 +207,12 @@ def main() -> int:
         # module docstring right after imports (6.2)
         lines = src.splitlines()
         k = 0
+        if lines and lines[0].strip() == "/-":  # Mathlib-style copyright header before the imports
+            while k < len(lines) and lines[k].strip() != "-/":
+                k += 1
+            k += 1
+        elif strict:
+            rep.err("4.1 著作権", f"{rel}: 冒頭に著作権の表記 /- Copyright … -/ が無い")
         while k < len(lines) and (lines[k].strip() == "" or lines[k].startswith("import ") or lines[k].startswith("module")
                                   or lines[k].startswith("public import") or lines[k].startswith("--")):
             k += 1

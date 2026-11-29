@@ -19,7 +19,7 @@ description: analysis-lean の Lean の規約。Lean のファイルを書く・
 - **版**: Lean・Mathlib は全レポで同じ版（現在 `v4.35.0-rc3`）。勝手に上げない。
 - **論文の Lean**: 大分野の公開ライブラリの中に数学の題目ごとのモジュールで置き、論文は説明文で引く。論文ごとのレポ・ディレクトリ（`Papers/`）は作らない。
 - **レポの単位**: 研究のレポは問題ごとに一つ（次元・ノートは中のフォルダ）、Lake のパッケージも一つ。公開する Lean は大分野ごと。
-- **書式**: public / paper は Mathlib のスタイルガイド、英語の説明文、標準のリンタで警告 0（著作権の表記は未決なので除く）。
+- **書式**: 公開ライブラリは Mathlib のスタイルガイド、英語の説明文、標準のリンタで警告 0。Apache-2.0、冒頭に著作権の表記（The analysis-lean authors）。
   research は日本語可（日本語を読まない共同研究者がいれば英語）。
 - **名前**:
   - 文書の主張そのもの → 文書のラベルから（`thm-reduction` → `thm_reduction`、Step は `thm_reduction_step3`）。番号は使わない。
@@ -45,4 +45,4 @@ python3 <lean-policy>/scripts/check_lean_policy.py <レポの根>
 ## 未決（勝手に決めない）
 
 公開ライブラリの範囲の基準、論文の Lean の置き方、取り込めない外部ライブラリにあるものの扱い、最初に Lean にする論文、
-公開レポのライセンスと著作権の表記、Mathlib への寄稿、規約の英語版。POLICY 第 10 節。
+Mathlib への寄稿、規約の英語版。POLICY 第 10 節。
