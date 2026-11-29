@@ -16,7 +16,7 @@ import tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-POLICY_VERSIONS = {"0.5.0", "0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
+POLICY_VERSIONS = {"0.5.1", "0.5.0", "0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
 MATHLIB_REV = "v4.35.0-rc3"
 KINDS = {"public", "paper", "research"}
 MAX_LINE = 100
@@ -138,6 +138,10 @@ def main() -> int:
             msg = f"{f}: 論文の原稿・PDF の候補（ノートの PDF なら notes/ に置く）"
             if strict:  # only repositories to be made public (POLICY 2.5)
                 rep.err("2.5 論文", msg)
+
+    # --- catalog (POLICY 7): public libraries keep the source ↔ declaration table in CATALOG.md
+    if strict and not (root / "CATALOG.md").exists():
+        rep.err("7 目録", "CATALOG.md（出典の番号 ↔ 宣言名の目録）が無い")
 
     # --- lakefile (POLICY 3, 4)
     lf = lean_root / "lakefile.toml"
