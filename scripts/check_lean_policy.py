@@ -16,8 +16,9 @@ import tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-POLICY_VERSIONS = {"0.6.4", "0.6.3", "0.6.2", "0.6.1", "0.6.0", "0.5.1", "0.5.0", "0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
-MATHLIB_REV = "v4.35.0-rc3"
+POLICY_VERSIONS = {"0.7.0", "0.6.4", "0.6.3", "0.6.2", "0.6.1", "0.6.0", "0.5.1", "0.5.0", "0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
+MATHLIB_REV = "v4.36.0"          # POLICY 3, from policy 0.7.0 (2026-12-02)
+MATHLIB_REV_OLD = "v4.35.0-rc3"  # repos still declaring policy < 0.7.0
 KINDS = {"public", "paper", "research"}
 MAX_LINE = 100
 
@@ -168,12 +169,19 @@ def main() -> int:
         for k, v in need.items():
             if opts.get(k) != v:
                 rep.err("4 lakefile", f"[leanOptions] {k} = {str(v).lower()} が無い")
+        try:
+            declared = tuple(int(x) for x in str(conf.get("policy", "0.1.0")).split("."))
+        except ValueError:
+            declared = (0, 1, 0)
+        rev = MATHLIB_REV if declared >= (0, 7, 0) else MATHLIB_REV_OLD
+        if rev != MATHLIB_REV:
+            rep.warn("3 版", f"policy = {conf.get('policy')!r} は {MATHLIB_REV_OLD} の版. 規約は {MATHLIB_REV}（policy 0.7.0 以上）に上げる")
         for r in lake.get("require", []):
-            if r.get("name") == "mathlib" and r.get("rev") != MATHLIB_REV:
-                rep.err("3 版", f"mathlib の rev = {r.get('rev')!r}（規約は {MATHLIB_REV}）")
+            if r.get("name") == "mathlib" and r.get("rev") != rev:
+                rep.err("3 版", f"mathlib の rev = {r.get('rev')!r}（policy {conf.get('policy')} では {rev}）")
         tc = lean_root / "lean-toolchain"
-        if tc.exists() and MATHLIB_REV not in tc.read_text():
-            rep.err("3 版", f"lean-toolchain = {tc.read_text().strip()}（規約は {MATHLIB_REV}）")
+        if tc.exists() and rev not in tc.read_text():
+            rep.err("3 版", f"lean-toolchain = {tc.read_text().strip()}（policy {conf.get('policy')} では {rev}）")
         libs = [l["name"] for l in lake.get("lean_lib", [])]
 
     # --- collect files
