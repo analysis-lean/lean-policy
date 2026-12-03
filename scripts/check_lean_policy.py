@@ -16,7 +16,7 @@ import tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-POLICY_VERSIONS = {"0.7.0", "0.6.4", "0.6.3", "0.6.2", "0.6.1", "0.6.0", "0.5.1", "0.5.0", "0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
+POLICY_VERSIONS = {"0.7.1", "0.7.0", "0.6.4", "0.6.3", "0.6.2", "0.6.1", "0.6.0", "0.5.1", "0.5.0", "0.1.0", "0.2.0", "0.2.1", "0.3.0", "0.3.1", "0.3.2", "0.4.0", "0.4.1", "0.4.2", "0.4.3", "0.4.4"}
 MATHLIB_REV = "v4.36.0"          # POLICY 3, from policy 0.7.0 (2026-12-02)
 MATHLIB_REV_OLD = "v4.35.0-rc3"  # repos still declaring policy < 0.7.0
 KINDS = {"public", "paper", "research"}
